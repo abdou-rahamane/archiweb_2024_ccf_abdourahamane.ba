@@ -52,6 +52,18 @@ if (empty($url[0])){
       }
       break;
     case 'PUT':
+      //?id
+      if (empty($url[1])){
+        // =>non erreur
+        $controller='error';
+        $method='noid';
+        $id=0;
+      }else{
+        // =>oui delete
+        $method='editAll';
+        $id=strtolower(trim($url[1]));
+      }
+      break;
     case 'PATCH':
       //?id
       if (empty($url[1])){

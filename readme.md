@@ -63,25 +63,67 @@ Afin de renforcer la stabilité de l’application on vous demander de gérer le
 #### Question 4  *1 pts*   
 Présentez avec vos mots les avantages et inconvénients de l’utilisation d’un composant comme ISTIO qui est un des composants techniques qui permet d'implémenter un Service Mesh.  
 Expliquez dans quel contexte de développement vous utiliseriez ce composant et pourquoi.  
+
+Réponse:
+-Comme inconvenients, nous avons la complexité de la mise en place. 
+Aussi, les exigences d'expertise des utilisateurs de ce composants, il faut que les développeurs soient suffisamment formés. 
+Le ralentssement est un problème qu'on peut rencontré 
+-Avantages: Permet une gestion centralisée des communications et améliore aussi la résilience et permet la simplification du déploiement de microservice
+-Ce composant peut être utilisé pour faciliter et contrôler la communication des entre microservice dans une architecture d'application distribuée.
+
 #### Question 5  *0,75 pts*   
 Expliquez le cas d'usage de mise en oeuvre du Pattern SAGA que vous présenterez.  
+Structurer et et gérer éfficacement les systèmes logiciels
+SAGA PAttern est utilisé dans les architectures logicielles, les architecture à base de micro services. Il permet de gérer les transactions qui s'étendent sur plusieurs services de manières cohérentes.
+
+
 #### Question 6  *0,75 pts*   
-Expliquez les difficultés de mise en oeuvre de GraphQL.  
+Expliquez les difficultés de mise en oeuvre de GraphQL. 
+- Avec GraphQL, les requêtes plus complexes 
+-COmpréhension de l'outil
+-Peut avoir des problèmes de sécurité
+-Complexité pour l'implémenter dans une infrastructure déjà existante
+
 #### Question 7  *0,75 pts*   
 Contextualisez ADM.  
+ADM: Architecture Decision records, Enregistrement de décision architectural
+
 #### Question 8  *0,75 pts*   
 Définissez SOA.  
+SOA: est une architecture orientée service qui reflète les besoins croissants des entreprises en matière d'agilité, évolutivité dans un environnement technologique
+
 #### Question 9  *0,75 pts*   
 En quoi une approche urbanisée va permettre d’améliorer la sécurité globale du SI d’une organisation?  
+Les approches urbanisés 
+
 #### Question 9  *0,75 pts*   
 Quelles peuvent être les difficultés d'adoption d'OpenAPI?  
+Incompréhensibilité de la solution, sa complexité pour des grands projet
+
 #### Question 10  *1 pts*  
-Présentez ce que représente pour vous l’Architecture d’Entreprise et l’Architecture Applicative, en insistant sur les différences ou les compléments.  
+Présentez ce que représente pour vous l’Architecture d’Entreprise et l’Architecture Applicative, en insistant sur les différences ou les compléments. 
+-L'architecture d'entreprise est un cadre qui aide les entreprises à aligner leur stratégie, leurs processus et leur technologies pour atteindre leurs objectifs.
+-L'architecture applicative pour moi permet simplifier et standardiser les processus, réduisant ainsi leur complexité et clarifiant votre organisation générale.
+
 #### Question 11  *1 pts*  
 En quoi la mise en oeuvre de l'IaC, change la façon de travailler des ingénieurs système?
+Parceque les tâches répétitives sont automatisées, c'est une solution flexible, qui peut être déployer très facilement.
+
 #### Question 12  *0,75 pts*   
 Pourquoi Podman peut-être considéré comme l'avenir de Docker?  
+Podman offre une expérience de conteuneurisation comparable tout en introduisant une approche plus sécurisée et légère, et la sécurité est un problème très critique. Docker fonctionne sans enregistrement alors que Podman permet de le faire.
+
 #### Question 13  *0,75 pts*   
 Présentez Keycloak.
+Keycloak est une plateforme de gestion des identités et des accès, développée par Red Hat, qui s'adresse aux application web modernes et aux services en ligne.
+
 #### Question 14  *1 pts*     
 Quels sont les avantages et inconvénients d'une architecture évènementielle *(ou Event Driven Architecture, en anglais)*
+-Avantage: 
+Haute performance : elle a une capacité à gérer un volume extrêmement élevé d'évènement simultanément
+Aussi, elle facilite la communication entre différents technologies et systèmes
+Est une extension facile et elle permet de renforcer la sécurité
+-Inconvenients: 
+Risque majeur en cas de défaillance, 
+maintenance de la chaine d'évènements constante exigée
+Dépendance au routeur pour la gestion des évènements

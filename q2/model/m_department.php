@@ -22,5 +22,7 @@ class DepartmentModel extends Model {
         );
         return($this->insert($q,$p));
     }
+
+    
 }
 ?>

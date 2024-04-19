@@ -15,6 +15,11 @@ class ErrorController extends Controller{
   public function edit($id){
     $this->send_response(400,'Error is not an authorized ressource and does not have to be called! ('.__FUNCTION__.' method)');
   }
+
+  public function editAll($id){
+    $this->send_response(400,'Error is not an authorized ressource and does not have to be called! ('.__FUNCTION__.' method)');
+  }
+
   public function add(){
     $this->send_response(400,'Error is not an authorized ressource and does not have to be called! ('.__FUNCTION__.' method)');
   }

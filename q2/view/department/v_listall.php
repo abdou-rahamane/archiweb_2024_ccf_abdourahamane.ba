@@ -26,6 +26,11 @@
 				<td><?php if(isset($dep->Name)) echo $dep->Name;?></td>
 				<td><?php if(isset($dep->GroupName)) echo $dep->GroupName;?></td>
 				<td><?php if(isset($dep->ModifiedDate)) echo $dep->ModifiedDate;?></td>
+				<td>
+					<a href="<?php echo URL_ROOT;?>/department/edit?id=<?php echo $dep->DepartmentID; ?>"
+					<button type="submit" class="btn btn-outline-primary">Modifier</button>
+					</a>
+				</td>
 				</tr>
 			<?php }?>
 				</tbody>

@@ -6,6 +6,7 @@ abstract class Controller {
   abstract protected function getOne($id);
   abstract protected function remove($id);
   abstract protected function edit($id);
+  abstract protected function editAll($id);
   abstract protected function add();
 	protected function send_response($code=200,$msg=null,$data=null){
     switch ($code) {

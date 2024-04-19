@@ -100,6 +100,49 @@ class EmployeeController extends Controller{
     if ($mEmployee->edit($id,$nid,$cid,$lid,$t,$ms,$g,$hd,$slh,$vh,$cf)) $this->send_response(201,'Employee updated',$id);
     else $this->send_response(200,'Impossible to edit employee',$mEmployee->err);
 	}
+
+  function editAll($id){
+		//On vérifie si le département indiqué existe
+		$mEmployee=$this->loadModel('Employee');
+    $d=$mEmployee->getOne($id);
+    if (empty($d)){
+      $this->send_response(404,'Employee id provided does not exist, ... and could not be updated');
+    }
+    //parse_str(file_get_contents("php://input"),$put_vars);
+    $put_vars=json_decode(file_get_contents('php://input'), true);
+    //On s'assure que les données minimales attendues sont présentes
+    if ( ! (   ( isset($put_vars['NationalIDNumber']) && !empty($put_vars['NationalIDNumber']) && is_string($put_vars['NationalIDNumber']) )
+            && ( isset($put_vars['ContactID']) && !empty($put_vars['ContactID']) && is_string($put_vars['ContactID']) )
+            && ( isset($put_vars['LoginID']) && !empty($put_vars['LoginID']) && is_string($put_vars['LoginID']) )
+            && ( isset($put_vars['Title']) && !empty($put_vars['Title']) && is_string($put_vars['Title']) )
+            && ( isset($put_vars['MaritalStatus']) && !empty($put_vars['MaritalStatus']) && is_string($put_vars['MaritalStatus']) )
+            && ( isset($put_vars['Gender']) && !empty($put_vars['Gender']) && is_string($put_vars['Gender']) )
+            && ( isset($put_vars['HireDate']) && !empty($put_vars['HireDate']) && is_string($put_vars['HireDate']) )
+            && ( isset($put_vars['SickLeaveHours']) && !empty($put_vars['SickLeaveHours']) && is_numeric($put_vars['SickLeaveHours']) )
+            && ( isset($put_vars['VacationHours']) && !empty($put_vars['VacationHours']) && is_numeric($put_vars['VacationHours']) )
+            && ( isset($put_vars['CurrentFlag']) && !empty($put_vars['CurrentFlag']) && is_numeric($put_vars['CurrentFlag']) )
+            ) ){
+			//Erreur sur les données envoyées
+      $this->send_response(406,'Missing required parameters or incorrect parameter provided for edition',$put_vars);
+      exit;
+    }
+    //On récupère les données putées
+    $nid = !empty($put_vars['NationalIDNumber']) ? trim($put_vars['NationalIDNumber']) : '';
+    $cid = !empty($put_vars['ContactID']) ? trim($put_vars['ContactID']) : '';
+    $lid = !empty($put_vars['LoginID']) ? trim($put_vars['LoginID']) : '';
+    $t = !empty($put_vars['Title']) ? trim($put_vars['Title']) : '';
+    $ms = !empty($put_vars['MaritalStatus']) ? trim($put_vars['MaritalStatus']) : '';
+    $g = !empty($put_vars['Gender']) ? trim($put_vars['Gender']) : '';
+    $hd = !empty($put_vars['HireDate']) ? trim($put_vars['HireDate']) : '';
+    $sf = !empty($put_vars['SalariedFlag']) ? trim($put_vars['SalariedFlag']) : '';
+
+    $slh = !empty($put_vars['SickLeaveHours']) ? intval(trim($put_vars['SickLeaveHours'])) : '';
+    $vh = !empty($put_vars['VacationHours']) ? intval(trim($put_vars['VacationHours'])) : '';
+    $cf = !empty($put_vars['CurrentFlag']) ? intval(trim($put_vars['CurrentFlag'])) : '';
+    if ($mEmployee->edit($id,$nid,$cid,$lid,$t,$ms,$g,$hd,$slh,$vh,$cf)) $this->send_response(201,'Employee updated',$id);
+    else $this->send_response(200,'Impossible to edit employee',$mEmployee->err);
+	}
+
 	function remove($id){
 		//On vérifie si le département indiqué existe
 		$mEmployee=$this->loadModel('Employee');

@@ -55,6 +55,31 @@ class DepartmentController extends Controller{
     if ($mDepartment->edit($id,$Name,$GName)) $this->send_response(201,'Department updated',$id);
     else $this->send_response(200,'Impossible to edit department',$mDepartment->err);
 	}
+
+  function editAll($id){
+		//On vérifie si le département indiqué existe
+		$mDepartment=$this->loadModel('Department');
+    $d=$mDepartment->getAll($id);
+    if (empty($d)){
+      $this->send_response(404,'Deparment id provided does not exit, ... and could not be updated');
+    }
+    parse_str(file_get_contents("php://input"),$put_vars);
+    //On s'assure que les données minimales attendues sont présentes
+    if ( ! (   ( isset($put_vars['Name']) && !empty($put_vars['Name']) && is_string($put_vars['Name']) )
+            && ( isset($put_vars['GName']) && !empty($put_vars['GName']) && is_string($put_vars['GName']) )
+            ) ){
+			//Erreur sur les données envoyées
+      $this->send_response(406,'Missing required parameters or incorrect parameter provided for edition',$put_vars);
+      exit;
+    }
+    //On récupère les données putées
+    $Name = !empty($put_vars['Name']) ? trim($put_vars['Name']) : '';
+    $GName = !empty($put_vars['GName']) ? trim($put_vars['GName']) : '';
+    if ($mDepartment->edit($id,$Name,$GName)) $this->send_response(201,'Department updated',$id);
+    else $this->send_response(200,'Impossible to edit department',$mDepartment->err);
+	}
+
+
 	function remove($id){
 		//On vérifie si le département indiqué existe
 		$mDepartment=$this->loadModel('Department');

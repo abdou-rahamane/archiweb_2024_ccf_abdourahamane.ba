@@ -45,7 +45,21 @@ class DepartmentController extends Controller{
     $this->redirect('department','listall');
 	}
 	function edit(){
+		//modifier un département
+		$sql = "UPDATE department 
+                SET cont.Name = :Name,
+                    cont.GroupName = :GroupName
+                WHERE department.DepartmentID = :department_id";
+
+        $query = $this->_connexion->prepare($sql);
+
+        $query->bindParam(':Name', $employee['Name'], PDO::PARAM_STR);
+        $query->bindParam(':GroupName', $employee['GroupName'], PDO::PARAM_STR);
+
+        $query->execute();
+
 	}
+
 	function delete(){
 	}
 }
