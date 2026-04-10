@@ -60,7 +60,17 @@ class DepartmentController extends Controller{
 
 	}
 
-	function delete(){
-	}
+function delete($id){
+if(!$this->s->isLogged())
+$this->redirect('user','login');
+$mD=$this->loadModel('Department');
+$d=$mD->getOne($id); //getOne pas getAll!
+if(empty($d)){
+$this->redirect('department','listall');
+return;
+}
+$mD->remove($id);
+$this->redirect('department','listall');
+}
 }
 ?>

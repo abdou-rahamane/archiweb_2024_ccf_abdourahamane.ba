@@ -12,7 +12,8 @@ class EmployeeController extends Controller{
     if (!$this->s->isLogged()) $this->redirect('user','login');
     //On récupère les données dans le model
     $mEmployee=$this->loadModel('Employee');
-    $alle=$mEmployee->getAll();
+    //$alle=$mEmployee->getAll();
+    $alle=$mEmployee->getAllWithDepartment();
     //On affiche la liste dans la vue
     $theview=new View();
     $theview->addvar('allemployees',$alle);
@@ -20,8 +21,16 @@ class EmployeeController extends Controller{
 	}
 	function add(){
 		//On affiche une vue qui va permettre d'ajouter un département
-		$theview=new View();
-		$theview->display('Ajout d\'un employé','employee','add');
+		//$theview=new View();
+		//$theview->display('Ajout d\'un employé','employee','add');
+        //On affiche une vue qui va permettre d'ajouter un département
+   $mEmployee=$this->loadModel('Employee');
+   $contacttype = $mEmployee->getContactType();
+  $managers = $mEmployee->getManager();
+  $theview=new View();
+  $theview->addvar('contacttype',$contacttype);
+  $theview->addvar('managers',$managers);
+  $theview->display('Ajout d\'un employé','employee','add');
 	}
 	function addaction(){
     //On s'assure que les données minimales attendues sont présentes

@@ -22,7 +22,20 @@ class DepartmentModel extends Model {
         );
         return($this->insert($q,$p));
     }
-
+public function getOne($id){
+$q='SELECT * FROM `department`
+WHERE DepartmentID=:p_id';
+$p=[':p_id'=>['value'=>$id,
+'type'=>PDO::PARAM_INT]];
+return current($this->select($q,$p));
+}
+public function remove($id){
+$q='DELETE FROM `department`
+WHERE DepartmentID=:p_id';
+$p=[':p_id'=>['value'=>$id,
+'type'=>PDO::PARAM_INT]];
+return $this->delete($q,$p);
+}
     
 }
 ?>

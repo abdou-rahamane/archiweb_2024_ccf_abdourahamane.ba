@@ -59,6 +59,7 @@ class EmployeeController extends Controller{
 		if ($mEmployee->add($nid,$cid,$lid,$t,$bd,$ms,$g,$hd,$sf,$slh,$vh,$cf)) $this->send_response(201,'New employee added',$mEmployee->getLastId());
     else $this->send_response(200,'Impossible to add a new employee',$mEmployee->getLastError());
 	}
+  /*
 	function edit($id){
 		//On vérifie si le département indiqué existe
 		$mEmployee=$this->loadModel('Employee');
@@ -100,7 +101,26 @@ class EmployeeController extends Controller{
     if ($mEmployee->edit($id,$nid,$cid,$lid,$t,$ms,$g,$hd,$slh,$vh,$cf)) $this->send_response(201,'Employee updated',$id);
     else $this->send_response(200,'Impossible to edit employee',$mEmployee->err);
 	}
-
+    */
+  function edit($id){
+$m=$this->loadModel('Employee');
+if(empty($m->getOne($id)))
+return $this->send_response(404,'Not found');
+$data=json_decode(
+file_get_contents('php://input'),true);
+if(empty($data))
+return $this->send_response(400,'No data');
+$allowed=['NationalIDNumber','ContactID',
+'LoginID','Title','MaritalStatus','Gender',
+'HireDate','SickLeaveHours',
+'VacationHours','CurrentFlag'];
+$fields=array_intersect_key($data,
+array_flip($allowed));
+$m->updateFields($id,$fields);
+return $this->send_response(204,
+'Partial update'); // 204 pas 200 !
+}
+/*
   function editAll($id){
 		//On vérifie si le département indiqué existe
 		$mEmployee=$this->loadModel('Employee');
@@ -142,7 +162,32 @@ class EmployeeController extends Controller{
     if ($mEmployee->edit($id,$nid,$cid,$lid,$t,$ms,$g,$hd,$slh,$vh,$cf)) $this->send_response(201,'Employee updated',$id);
     else $this->send_response(200,'Impossible to edit employee',$mEmployee->err);
 	}
-
+*/
+function editAll($id){
+$m=$this->loadModel('Employee');
+if(empty($m->getOne($id)))
+return $this->send_response(404,'Not found');
+$d=json_decode(
+file_get_contents('php://input'),true);
+if(!isset($d['NationalIDNumber'],
+$d['LoginID'],$d['Title'],
+$d['Gender'],$d['HireDate']))
+return $this->send_response(400,
+'Missing fields'); // 400 pas 406 !
+$m->edit($id,
+trim($d['NationalIDNumber']),
+trim($d['ContactID']),
+trim($d['LoginID']),
+trim($d['Title']),
+trim($d['MaritalStatus']),
+trim($d['Gender']),
+trim($d['HireDate']),
+intval($d['SickLeaveHours']),
+intval($d['VacationHours']),
+intval($d['CurrentFlag']));
+return $this->send_response(204,
+'Updated'); // 204 pas 201 !
+}
 	function remove($id){
 		//On vérifie si le département indiqué existe
 		$mEmployee=$this->loadModel('Employee');

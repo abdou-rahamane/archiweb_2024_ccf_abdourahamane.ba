@@ -22,6 +22,7 @@
 					<th scope="col">Date Embauche</th>
           <!-- <th scope="col">Situation</th> -->
 					<th scope="col">Dernière modification</th>
+					<th scope="col">Departement</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -37,6 +38,7 @@
         <td><?php if(isset($emp->HireDate)) {$date = new DateTime($emp->HireDate);echo $date->format('d/m/Y');}?></td>
 				<!-- <td><?php if(isset($emp->CurrentFlag)) echo $emp->CurrentFlag;?></td> -->
 				<td><?php if(isset($emp->ModifiedDate)) {$date = new DateTime($emp->ModifiedDate);echo $date->format('d/m/Y H:i:s');}?></td>
+				<td><?php $emp->DeptName ?></td>
 				</tr>
 			<?php }?>
 				</tbody>

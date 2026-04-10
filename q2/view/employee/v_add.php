@@ -10,8 +10,10 @@
 		<div class="form-group row">
 			<label for="ContactID" class="col-sm-3 col-form-label">Contact:</label>
 			<div class="col-sm-8">
-				<input type="text" class="form-control" id="ContactID" name="ContactID" placeholder="Nom du groupe" required>
-			</div>
+				<select name=ContactID required><php? foreach contacts as c:
+<option> value=c->ContactID> c->FirstName c->LastName</option> ?> <select>
+// c->FirstName c->LastName
+// /option
 		</div>
 		<div class="form-group row">
 			<label for="LoginID" class="col-sm-3 col-form-label">Login:</label>
@@ -100,4 +102,37 @@
 			</div>
 		</div>
 	</form>
+
+<div class="form-group row">
+<label for="ContactID" class="col-sm-3
+col-form-label">Contact:</label>
+<div class="col-sm-8">
+<!-- <input type="text" class="form-control"
+id="ContactID" name="ContactID" placeholder="Nom du groupe" required>-->
+ <select class="form-control" id="ContactID" name="ContactID" required >
+ <?php if (isset($contacts) ){
+ foreach ($contacts as $c){?>
+ <option value = "<?php echo $c['ContactID'];?>"><?php echo
+$c['FirstName'];?></option>
+ <?php }}?>
+ </select>
 </div>
+</div>
+ <div class="form-group row">
+ <label for="Manager" class="col-sm-3 col-form-label">Manager:</label>
+ <div class="col-sm-8">
+ <!-- <input type="text" class="form-control"
+id="ContactID" name="ContactID" placeholder="Nom du groupe" required>-->
+ <select class="form-control" id="ManagerId" name="ManagerId" >
+ <option value = "" selected> </option>
+ <?php if (isset($managers) ){
+ foreach ($managers as $manager){?>
+ <option value = "<?php echo $manager['EmployeeID'];?>"><?php echo
+$manager['LoginID'].' '.$manager['Title'] ;?></option>
+ <?php }}?>
+ </select>
+ </div>
+ </div>
+</div>
+
+

@@ -67,5 +67,25 @@ class EmployeeModel extends Model {
     );
     return $this->delete($q,$p);
   }
+  public function updateFields($id,$f){
+$s=[];$p=[];
+foreach($f as $k=>$v){
+$s[]="`$k`=?";$p[]=$v;}
+$p[]=$id;
+$q='UPDATE `employee` SET '
+.implode(',',$s).' WHERE EmployeeID=?';
+return $this->update($q,$p);
+}
+
+public function getAllWithDepartment(){
+$q='SELECT e.*,d.Name AS DeptName
+FROM `employee` e
+LEFT JOIN `employeedepartmenthistory`
+edh ON edh.BusinessEntityID=e.EmployeeID
+LEFT JOIN `department` d
+ON d.DepartmentID=edh.DepartmentID
+WHERE edh.EndDate IS NULL';
+return $this->select($q);
+}
 }
 ?>

@@ -67,5 +67,27 @@ class EmployeeModel extends Model {
     );
     return $this->delete($q,$p);
   }
+  public function getContacts(){
+$q='SELECT ContactID,FirstName,
+LastName FROM `contact`';
+return $this->select($q);
+}
+public function getManagers(){
+$q="SELECT EmployeeID,LoginID,Title
+FROM `employee`
+WHERE Title LIKE '%Manager%'";
+return $this->select($q);
+}
+
+public function getAllWithDepartment(){
+$q = 'SELECT e.*, d.Name AS DeptName
+FROM `employee` e
+LEFT JOIN `employeedepartmenthistory` edh
+ON edh.BusinessEntityID = e.EmployeeID
+LEFT JOIN `department` d
+ON d.DepartmentID = edh.DepartmentID
+WHERE edh.EndDate IS NULL';
+return $this->select($q);
+}
 }
 ?>
